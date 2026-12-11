@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import Gallery from './Gallery.astro';
+import { url } from '../lib/url';
+
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, year, link, images } = project.data;
+---
+<section class="project" id={project.id}>
+  <div class="text">
+    <h2><a href={url(`/${project.id}/`)}>{title}</a></h2>
+    <div class="meta">
+      {year && <span>{year}</span>}
+      {link && <a href={link.url} target="_blank" rel="noopener">{link.label} ↗</a>}
+    </div>
+    <Content />
+  </div>
+  <Gallery images={images} alt={title} />
+</section>
+
+<style>
+  .project { padding: 2.5rem 0 3.5rem; border-top: 1px solid var(--line); }
+  .project:first-of-type { border-top: 0; padding-top: 0; }
+  .project h2 { margin-top: 0; }
+  .project h2 a { text-decoration: none; }
+  .project h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .text { max-width: var(--prose); }
+</style>

@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectSection from '../components/ProjectSection.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+
+const projects = (await getCollection('projects', (p) => p.data.group === 'other')).sort((a, b) => a.data.order - b.data.order);
+const items = projects.map((p) => ({ title: p.data.title, href: `/${p.id}/`, thumbnail: p.data.thumbnail }));
+---
+<Base title="Other work">
+  <h1>Other work</h1>
+  {projects.map((project) => <ProjectSection project={project} />)}
+  <WorkGrid heading="All other work" items={items} />
+</Base>

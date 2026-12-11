@@ -1,0 +1,49 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Until public/CNAME exists, the site is served from
+      # https://bestchrisdailey.github.io/chrisdailey.org/ and needs that base path.
+      # Once the custom domain is set up (public/CNAME added), it's served from "/".
+      - name: Choose base path
+        run: |
+          if [ -f public/CNAME ]; then
+            echo "SITE_URL=https://$(cat public/CNAME)" >> "$GITHUB_ENV"
+            echo "SITE_BASE=/" >> "$GITHUB_ENV"
+          else
+            echo "SITE_URL=https://bestchrisdailey.github.io" >> "$GITHUB_ENV"
+            echo "SITE_BASE=/chrisdailey.org" >> "$GITHUB_ENV"
+          fi
+
+      - name: Install, build, and upload site
+        uses: withastro/action@v6
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

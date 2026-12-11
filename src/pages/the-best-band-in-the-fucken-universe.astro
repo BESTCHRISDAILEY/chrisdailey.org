@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import cover from '../assets/game-design/the-best-band.png';
+import itch from '../assets/game-design/itch.png';
+import drive from '../assets/game-design/drive.png';
+import mail from '../assets/game-design/mail.png';
+
+const downloads = [
+  { href: 'https://ragetoast.itch.io/the-best-fucken-band-in-the-universe', img: itch, alt: 'Download free on itch.io' },
+  { href: 'https://www.drivethrurpg.com/en/product/534648/the-best-fucken-band-in-the-universe', img: drive, alt: 'Get it on DriveThruRPG' },
+];
+---
+<Base title="The Best Band in the Fucken Universe" description="A high energy one-shot adventure using 5E kinda. Free to download.">
+  <article class="prose">
+    <Image src={cover} alt="The Best Band in the Fucken Universe" widths={[720, 1440]} sizes="(max-width: 760px) 100vw, 720px" class="cover" loading="eager" />
+    <h1>The Best Band in the Fucken Universe</h1>
+    <p>The Best Band in the Fucken Universe is a high energy one-shot adventure using 5E kinda. It is about forming a band to compete in the inter-planar battle of the bands, writing songs, surviving a week of maddening debauchery, confronting asshole gnomes, and friendship. It can be played with 2–7 players, though having 4–6 is recommended.</p>
+    <p>Click below to download the adventure for free:</p>
+    <div class="buttons">
+      {downloads.map((d) => (
+        <a href={d.href} target="_blank" rel="noopener"><Image src={d.img} alt={d.alt} width={260} /></a>
+      ))}
+    </div>
+    <p>Join the mailing list for updates on this and simillar projects:</p>
+    <div class="buttons">
+      <a href="https://forms.gle/FkCDmKru7PKYrmEbA" target="_blank" rel="noopener"><Image src={mail} alt="Join the mailing list" width={260} /></a>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .cover { margin-bottom: 2rem; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0.5rem 0 2rem; }
+  .buttons a { display: block; transition: opacity 0.2s; }
+  .buttons a:hover { opacity: 0.8; }
+  .buttons img { width: 220px; border: 0; margin: 0; }
+</style>

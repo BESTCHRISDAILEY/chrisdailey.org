@@ -1,0 +1,45 @@
+@import '@fontsource/raleway/400.css';
+@import '@fontsource/raleway/600.css';
+@import '@fontsource/raleway/700.css';
+@import '@fontsource/open-sans/400.css';
+@import '@fontsource/open-sans/400-italic.css';
+@import '@fontsource/open-sans/600.css';
+
+:root {
+  --text: #272727;
+  --muted: #6b6b6b;
+  --line: #e6e6e6;
+  --bg: #ffffff;
+  --accent: #131313;
+  --max: 1100px;
+  --prose: 720px;
+  --heading: 'Raleway', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.7;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1, h2, h3, h4 { font-family: var(--heading); font-weight: 600; line-height: 1.25; letter-spacing: 0.01em; }
+h1 { font-size: clamp(2rem, 4vw, 2.75rem); margin: 0 0 1.5rem; }
+h2 { font-size: 1.75rem; margin: 2.5rem 0 1rem; }
+h3 { font-size: 1.25rem; margin: 2rem 0 0.75rem; }
+p { margin: 0 0 1.1rem; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+.prose { max-width: var(--prose); margin: 0 auto; }
+.prose img { margin: 1.5rem 0 2rem; border: 1px solid var(--line); }
+.prose ul { padding-left: 1.25rem; }
+.prose li { margin-bottom: 0.4rem; }
+
+.meta { font-family: var(--heading); font-size: 0.95rem; color: var(--muted); display: flex; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.meta a { color: var(--text); font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
+.meta a:hover { opacity: 0.7; }

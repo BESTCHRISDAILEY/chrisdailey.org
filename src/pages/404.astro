@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+<Base title="Page not found" noindex>
+  <div class="prose">
+    <h1>Page not found</h1>
+    <p>That page doesn't exist anymore. Try the <a href={url('/')}>home page</a> or <a href={url('/other-work/')}>other work</a>.</p>
+  </div>
+</Base>

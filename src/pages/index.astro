@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectSection from '../components/ProjectSection.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+
+const projects = (await getCollection('projects', (p) => p.data.group === 'product')).sort((a, b) => a.data.order - b.data.order);
+const caseStudies = (await getCollection('case-studies')).sort((a, b) => a.data.order - b.data.order);
+const items = [
+  ...projects.map((p) => ({ title: p.data.title, href: `/${p.id}/`, thumbnail: p.data.thumbnail })),
+  ...caseStudies.map((c) => ({ title: c.data.title, href: `/${c.id}/`, thumbnail: c.data.thumbnail })),
+];
+---
+<Base>
+  <h1 class="visually-hidden">Product design</h1>
+  {projects.map((project) => <ProjectSection project={project} />)}
+  <WorkGrid heading="Projects and case studies" items={items} />
+</Base>
+
+<style>
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>

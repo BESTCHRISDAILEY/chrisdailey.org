@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import photo from '../assets/site/about.jpg';
+---
+<Base title="About">
+  <div class="about">
+    <Image src={photo} alt="Chris Dailey" widths={[400, 800]} sizes="(max-width: 760px) 100vw, 380px" class="photo" />
+    <div>
+      <h1>Hello!</h1>
+      <p>My name is Chris. I am a product designer, tabletop adventurer, and proud maker of things.</p>
+      <p>I love creative expression and learning new things. This means lots of side projects, experimental midnight baking sessions, and a huge list of creative blogs that keep me up to date and excited about making art.</p>
+      <p>I live and work in Atlanta, GA where I explore the city and sometimes pursue an obsessive hunt for Ted Turner's buried gold (It's out there somewhere.)</p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .about { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 3rem; align-items: start; }
+  .photo { width: 100%; }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: 2rem; } }
+</style>

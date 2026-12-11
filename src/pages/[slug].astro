@@ -1,0 +1,55 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Gallery from '../components/Gallery.astro';
+import { url } from '../lib/url';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  const caseStudies = await getCollection('case-studies');
+  return [
+    ...projects.map((entry) => ({ params: { slug: entry.id }, props: { kind: 'project' as const, entry } })),
+    ...caseStudies.map((entry) => ({ params: { slug: entry.id }, props: { kind: 'case-study' as const, entry } })),
+  ];
+}
+
+const { kind, entry } = Astro.props;
+const { Content } = await render(entry);
+const back =
+  kind === 'case-study' || (kind === 'project' && entry.data.group === 'product')
+    ? { label: 'Product', href: '/' }
+    : kind === 'project' && entry.data.group === 'other'
+      ? { label: 'Other work', href: '/other-work/' }
+      : null;
+const noindex = kind === 'project' && entry.data.group === 'unlisted';
+---
+<Base title={entry.data.title} noindex={noindex}>
+  {back && <p class="back"><a href={url(back.href)}>← Back to {back.label}</a></p>}
+  {kind === 'case-study' ? (
+    <article class="prose">
+      <h1>{entry.data.title}</h1>
+      <Content />
+    </article>
+  ) : (
+    <article>
+      <div class="intro">
+        <h1>{entry.data.title}</h1>
+        {(entry.data.year || entry.data.link) && (
+          <div class="meta">
+            {entry.data.year && <span>{entry.data.year}</span>}
+            {entry.data.link && <a href={entry.data.link.url} target="_blank" rel="noopener">{entry.data.link.label} ↗</a>}
+          </div>
+        )}
+        <Content />
+      </div>
+      <Gallery images={entry.data.images} alt={entry.data.title} layout="stack" />
+    </article>
+  )}
+</Base>
+
+<style>
+  .back { font-family: var(--heading); font-weight: 600; font-size: 0.9rem; margin-bottom: 2rem; }
+  .back a { text-decoration: none; color: var(--muted); }
+  .back a:hover { color: var(--text); }
+  .intro { max-width: var(--prose); margin-bottom: 1rem; }
+</style>

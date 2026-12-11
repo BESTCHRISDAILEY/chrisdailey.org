@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/site/logo.png';
+import { url } from '../lib/url';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Hide from search engines (used for pages that aren't in the menu). */
+  noindex?: boolean;
+}
+const { title, description = 'Chris Dailey: product designer, tabletop adventurer, and proud maker of things.', noindex = false } = Astro.props;
+const fullTitle = title ? `${title} — Chris Dailey` : 'Chris Dailey';
+
+const nav = [
+  { label: 'Product', href: '/' },
+  { label: 'Other work', href: '/other-work/' },
+  { label: 'Game design', href: '/the-best-band-in-the-fucken-universe/' },
+  { label: 'About', href: '/about/' },
+];
+const current = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
+const isActive = (href: string) =>
+  href === '/' ? current === '/' : current.replace(/\/?$/, '/') === href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/png" href={url('/favicon.png')} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL(url('/og-image.png'), Astro.site)} />
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="logo" href={url('/')} aria-label="Chris Dailey, home">
+        <Image src={logo} alt="Chris Dailey" width={296} loading="eager" />
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          {nav.map((item) => (
+            <li>
+              <a href={url(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer wrap">
+      <p>© {new Date().getFullYear()} Chris Dailey</p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+  .logo img { width: 220px; }
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin: 0; padding: 0; }
+  nav a {
+    font-family: var(--heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+  }
+  nav a:hover { border-bottom-color: var(--line); }
+  nav a[aria-current='page'] { border-bottom-color: var(--text); }
+  main { padding-bottom: 4rem; }
+  .site-footer { border-top: 1px solid var(--line); padding-top: 1.5rem; padding-bottom: 2.5rem; color: var(--muted); font-size: 0.9rem; }
+  @media (max-width: 640px) {
+    .site-header { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .logo img { width: 180px; }
+  }
+</style>
